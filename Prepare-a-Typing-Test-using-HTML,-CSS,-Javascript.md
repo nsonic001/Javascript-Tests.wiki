@@ -6,7 +6,7 @@ The problem will be attempted and created only using HTML, CSS and Javascript an
 		- Standard Open Source Frontend frameworks such as Bootstrap, Foundation
 	
 * The final webapp has to be packaged into a folder and uploaded for us to review.
-* The package should function as a standalone webapp and reference no other resources other than the above
+* The package should function as a standalone webapp
 
 
 	Rules of the Typing Test:
