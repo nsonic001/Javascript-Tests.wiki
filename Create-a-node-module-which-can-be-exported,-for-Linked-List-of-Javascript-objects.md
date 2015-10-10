@@ -1,54 +1,64 @@
-Create a node module which can be exported, for Linked List of Javascript objects which contains the algorithms of
+Create a web based node app, which exposes following APIs endpoints for using the link list functionalities.
 
-1. traversal(traversal of the linked list from head to tail),
-2. Poping an item from the list(Return last node from the linked list as well delete the last node from the list),
-3. Pushing an item to the list(Add data to the end of linked list),
-4. Reversing the given list(return reversed linked list),
-5. Removing the node with given data(Remove data from the linked list and return true if exists and removed, otherwise false).
+1. Create : To create a link list.
+2. Push: add object to end of existing link list.
+3. Pop: remove last object of the given link list.
+4. Remove: Delete the provided object form the given link list, if it exisits.
+5. List: show the complete link list.
+6. Reverse : show the linklist in reverse order.(the Tail becomes new head, and Head becomes new tail)
 
-The Node Modules can be used as follows:
 
-	var LL = require('./linked-list');
-	var linkedList = new LL.LinkedList();
 
-	linkedList.push({
-			name: 'John',
-			birthyear: 1981
-	});
-	linkedList.push({
-			name: 'Pavlo',
-			birthyear: 2000
-	});
-	linkedList.push({
-			name: 'Garry',
-			birthyear: 1989
-	});
-	linkedList.push({
-			name: 'Derek',
-			birthyear: 1990
-	});
-	linkedList.push({
-			name: 'Ivan',
-			birthyear: 1966
-	});
+The Node app APIs can be used as follows:
 
-	console.log(linkedList.pop()); // { name: 'Ivan', birthyear: 1966 }
+POST /api/create/
+request body JSON
+{name: 'John', birthyear: 1981}
+response
+	{meta:{ id:101, length:1}, object:[{ id:1, name: 'John', birthyear: 1981, next:null }]}
 
-	console.log(linkedList.traverse()) // [{ name: 'John', birthyear: 1981 }, { name: 'Pavlo', birthyear: 2000 }, { name: 'Garry', birthyear: 1989 }, { name: 'Derek', birthyear: 1990 }]
+GET /api/list/101
+response
+	{meta:{ id:101, length:1}, object:[{ id:1, name: 'John', birthyear: 1981, next:null }]}
 
-	console.log(linkedList.pop()); // { name: 'Derek', birthyear: 1990 }
+PUT /api/push/101/
+request body JSON
+{ name: 'Doe', birthyear: 1982 }
+response
+	{meta:{ id:101, length:2}, object:[{ id:1, name: 'John', birthyear: 1981, next:2 }, { id:2, name: 'Doe', birthyear: 1982, next:null }]}
 
-	linkedList.push({
-			name: 'Hello',
-			birthyear: 1967
-	});
-	console.log(linkedList.reverse()); // [{ name: 'Hello', birthyear: 1967 }, { name: 'Garry', birthyear: 1989 }, { name: 'Pavlo', birthyear: 2000 }, { name: 'John', birthyear: 1981 }]
-	console.log(linkedList.remove({
-			name: 'Garry',
-			birthyear: 1989
-	})); // true
-	console.log(linkedList.remove({
-			name: 'Garry',
-			birthyear: 1989
+PUT /api/push/101/
+request body JSON
+{ name: 'Lorem', birthyear: 1912 }
+response
+	{meta:{ id:101, length:3}, object:[{ id:1, name: 'John', birthyear: 1981, next:2 }, { id:2, name: 'Doe', birthyear: 1982, next:3 },{ id:3, name: 'Lorem', birthyear: 1912, next:null }]}
 
-	})); // false
+GET /api/pop/101/
+response
+	{ id:3, name: 'Lorem', birthyear: 1912, next:null }
+
+GET /api/list/101
+response
+	{meta:{ id:101, length:2}, object:[{ id:1, name: 'John', birthyear: 1981, next:2 }, { id:2, name: 'Doe', birthyear: 1982, next:null }]}
+
+DELETE /api/remove/101
+request body JSON
+{ name: 'John', birthyear: 1981 }
+response
+	{meta:{ id:101, length:1}, object:[ { id:2, name: 'Doe', birthyear: 1982, next:null }]}
+
+PUT /api/push/101/
+request body JSON
+{ name: 'Ipsum', birthyear: 1882 }
+response
+	{meta:{ id:101, length:2}, object:[{ id:2, name: 'Doe', birthyear: 1982, next:3 }, { id:3, name: 'Ipsum', birthyear: 1882, next:null }]}
+
+PUT /api/push/101/
+request body JSON
+{ name: 'Suma', birthyear: 1921 }
+response
+	{meta:{ id:101, length:3}, object:[{ id:2, name: 'Doe', birthyear: 1982, next:3 }, { id:3, name: 'Ipsum', birthyear: 1882, next:4 }, { id:4, name: 'Suma', birthyear: 1921, next:null }]}
+
+GET /api/list/101
+response
+	{meta:{ id:101, length:3}, object:[{ id:2, name: 'Doe', birthyear: 1982, next:3 }, { id:3, name: 'Ipsum', birthyear: 1882, next:4 }, { id:4, name: 'Suma', birthyear: 1921, next:null }]}
