@@ -1,4 +1,4 @@
-Create a web based node app, which exposes following APIs endpoints
+Create a web based node app, which exposes following API endpoints
 for using the link list functionalities.
 
 1. Create: To create a link list.
