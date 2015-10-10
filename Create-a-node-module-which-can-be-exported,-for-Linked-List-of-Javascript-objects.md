@@ -8,8 +8,9 @@ for using the link list functionalities.
 	if it exisits.
 5. List: show the complete link list.
 6. Reverse: show the linklist in reverse order.(the Tail becomes new head, and Head becomes new tail)
+7. Delete: Destroy the given link list completely.
 
-
+Do appropriate error handling.
 
 The Node app APIs can be used as follows:
 
@@ -288,4 +289,33 @@ The Node app APIs can be used as follows:
 			next: null
 		}]
 	}
+```
+
+	REVERSE API : GET /api/link/reverse/101
+
+```javascript	
+	RESPONSE 
+	{
+		meta: {
+			id: 101,
+			length: 3
+		},
+		object: [{
+			id: 2,
+			name: 'Doe',
+			birthyear: 1982,
+			next: null
+		}, {
+			id: 4,
+			name: 'Suma',
+			birthyear: 1921,
+			next: 2
+		}]
+	}
+```
+
+	DELETE API : DELETE /api/link/101
+
+```javascript	
+	RESPONSE status code 204, with empty response object.
 ```
