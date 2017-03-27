@@ -1,6 +1,6 @@
 The problem will be attempted and created only using HTML, CSS and Javascript and one of the Javascript framework(i.e. mandatory).
 	
-* You must use atleast one of the following frameworks : [PrototypeJS](http://prototypejs.org/), [AngularJS](https://angularjs.o- rg), [KnockoutJS](http://knockoutjs- .com/), [BackboneJS](http://knockoutjs.com/)
+* You must use atleast one of the following frameworks : [AngularJS](https://angularjs.o- rg), [KnockoutJS](http://knockoutjs- .com/), [ReactJS](https://facebook.github.io/react/)
 	
 * Also, you are allowed to use:
 		- Standard Open Source Frontend frameworks such as Bootstrap, Foundation
