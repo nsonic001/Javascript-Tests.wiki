@@ -16,5 +16,5 @@ On clicking edit beside each of the texts, the text should transform into the in
 
 Attached is a mockup relating to the problem statement.
 
-![Inline Edit Form](https://www.dropbox.com/s/11gtaq5jvl9otu5/inline-edit.jpg?dl=0)
+![Inline Edit Form](https://drive.google.com/file/d/0B7BpxMo2vdsgdDBnZDJlaktfRVlzZUI0MGsyS1lZcGloT1Uw/view?usp=sharing)
 
