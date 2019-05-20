@@ -11,8 +11,9 @@ for using the link list functionalities.
 7. Delete: Destroy the given link list completely.
 
 Do appropriate error handling.
+Choose Any language to build the REST API app
 
-The Node app APIs can be used as follows:
+The app APIs can be used as follows:
 
 	CREATE API : POST /api/link
 	
